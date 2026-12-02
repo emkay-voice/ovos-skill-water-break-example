@@ -1,0 +1,215 @@
+{
+ "emkayBlocks": 1,
+ "title": "Water break",
+ "author": "emkay-voice",
+ "description": "Every 45 minutes on weekdays, while you're at the device: stand up and drink a glass of water – with a notification when Emkay is behind other windows.",
+ "langs": [
+  "en-US",
+  "da-DK",
+  "de-DE",
+  "nl-NL",
+  "fr-FR",
+  "es-ES",
+  "it-IT",
+  "pt-BR",
+  "pt-PT",
+  "ca-ES",
+  "gl-ES",
+  "eu-ES"
+ ],
+ "myBlocks": [],
+ "skillId": "ovos-skill-water-break-example.emkay-voice",
+ "workspace": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "emkay_every_minutes",
+     "x": 30,
+     "y": 30,
+     "fields": {
+      "MINUTES": 45
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "controls_if",
+        "inputs": {
+         "IF0": {
+          "block": {
+           "type": "logic_operation",
+           "fields": {
+            "OP": "AND"
+           },
+           "inputs": {
+            "A": {
+             "block": {
+              "type": "logic_negate",
+              "inputs": {
+               "BOOL": {
+                "block": {
+                 "type": "emkay_is_weekend"
+                }
+               }
+              }
+             }
+            },
+            "B": {
+             "block": {
+              "type": "logic_compare",
+              "fields": {
+               "OP": "NEQ"
+              },
+              "inputs": {
+               "A": {
+                "block": {
+                 "type": "emkay_sensor",
+                 "fields": {
+                  "SENSOR": "presence_user_active"
+                 }
+                }
+               },
+               "B": {
+                "block": {
+                 "type": "logic_boolean",
+                 "fields": {
+                  "BOOL": "FALSE"
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         },
+         "DO0": {
+          "block": {
+           "type": "emkay_attention",
+           "data": "{\"en-US\": \"Time to stand up and drink a glass of water\", \"da-DK\": \"Tid til at rejse dig og drikke et glas vand\", \"de-DE\": \"Zeit, aufzustehen und ein Glas Wasser zu trinken\", \"nl-NL\": \"Tijd om op te staan en een glas water te drinken\", \"fr-FR\": \"C'est l'heure de te lever et de boire un verre d'eau\", \"es-ES\": \"Hora de levantarte y beber un vaso de agua\", \"it-IT\": \"È ora di alzarti e bere un bicchiere d'acqua\", \"pt-BR\": \"Hora de levantar e beber um copo de água\", \"pt-PT\": \"Hora de te levantares e beberes um copo de água\", \"ca-ES\": \"Hora d'aixecar-te i beure un got d'aigua\", \"gl-ES\": \"Hora de erguerte e beber un vaso de auga\", \"eu-ES\": \"Altxatu eta ur baso bat edateko ordua\"}",
+           "fields": {
+            "TEXT": "Time for a glass of water",
+            "BUTTONS": "done/later"
+           },
+           "next": {
+            "block": {
+             "type": "emkay_say",
+             "data": "{\"en-US\": \"Time to stand up and drink a glass of water!\", \"da-DK\": \"Tid til at rejse dig og drikke et glas vand!\", \"de-DE\": \"Zeit, aufzustehen und ein Glas Wasser zu trinken!\", \"nl-NL\": \"Tijd om op te staan en een glas water te drinken!\", \"fr-FR\": \"C'est l'heure de te lever et de boire un verre d'eau !\", \"es-ES\": \"¡Hora de levantarte y beber un vaso de agua!\", \"it-IT\": \"È ora di alzarti e bere un bicchiere d'acqua!\", \"pt-BR\": \"Hora de levantar e beber um copo de água!\", \"pt-PT\": \"Hora de te levantares e beberes um copo de água!\", \"ca-ES\": \"Hora d'aixecar-te i beure un got d'aigua!\", \"gl-ES\": \"Hora de erguerte e beber un vaso de auga!\", \"eu-ES\": \"Altxatu eta ur baso bat edateko ordua!\"}",
+             "fields": {
+              "TEXT": "Hello!"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_attention_tapped",
+     "x": 30,
+     "y": 330,
+     "fields": {
+      "ACTION": "first"
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "emkay_say",
+        "data": "{\"en-US\": \"Well done! I'll remind you again in 45 minutes.\", \"da-DK\": \"Godt gået! Jeg minder dig om det igen om 45 minutter.\", \"de-DE\": \"Gut gemacht! Ich erinnere dich in 45 Minuten wieder.\", \"nl-NL\": \"Goed gedaan! Over 45 minuten herinner ik je weer.\", \"fr-FR\": \"Bravo ! Je te le rappelle dans 45 minutes.\", \"es-ES\": \"¡Bien hecho! Te lo recuerdo otra vez en 45 minutos.\", \"it-IT\": \"Ben fatto! Te lo ricordo di nuovo tra 45 minuti.\", \"pt-BR\": \"Muito bem! Eu te lembro de novo em 45 minutos.\", \"pt-PT\": \"Muito bem! Lembro-te outra vez daqui a 45 minutos.\", \"ca-ES\": \"Molt bé! T'ho recordo d'aquí a 45 minuts.\", \"gl-ES\": \"Moi ben! Volvo lembrarcho dentro de 45 minutos.\", \"eu-ES\": \"Oso ondo! 45 minutu barru gogoraraziko dizut berriro.\"}",
+        "fields": {
+         "TEXT": "Hello!"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_attention_tapped",
+     "x": 30,
+     "y": 450,
+     "fields": {
+      "ACTION": "second"
+     },
+     "inputs": {
+      "DO": {
+       "block": {
+        "type": "emkay_say",
+        "data": "{\"en-US\": \"Okay, I'll ask again in 10 minutes.\", \"da-DK\": \"Okay, jeg spørger igen om 10 minutter.\", \"de-DE\": \"Okay, ich frage in 10 Minuten wieder.\", \"nl-NL\": \"Oké, over 10 minuten vraag ik het weer.\", \"fr-FR\": \"D'accord, je redemande dans 10 minutes.\", \"es-ES\": \"Vale, vuelvo a preguntar en 10 minutos.\", \"it-IT\": \"Va bene, te lo richiedo tra 10 minuti.\", \"pt-BR\": \"Certo, pergunto de novo em 10 minutos.\", \"pt-PT\": \"Está bem, pergunto outra vez daqui a 10 minutos.\", \"ca-ES\": \"D'acord, t'ho torno a preguntar d'aquí a 10 minuts.\", \"gl-ES\": \"Vale, volvo preguntar dentro de 10 minutos.\", \"eu-ES\": \"Ados, 10 minutu barru galdetuko dizut berriro.\"}",
+        "fields": {
+         "TEXT": "Hello!"
+        },
+        "next": {
+         "block": {
+          "type": "emkay_in_minutes",
+          "inputs": {
+           "MINUTES": {
+            "shadow": {
+             "type": "math_number",
+             "fields": {
+              "NUM": 10
+             }
+            }
+           },
+           "DO": {
+            "block": {
+             "type": "emkay_attention",
+             "data": "{\"en-US\": \"Time to stand up and drink a glass of water\", \"da-DK\": \"Tid til at rejse dig og drikke et glas vand\", \"de-DE\": \"Zeit, aufzustehen und ein Glas Wasser zu trinken\", \"nl-NL\": \"Tijd om op te staan en een glas water te drinken\", \"fr-FR\": \"C'est l'heure de te lever et de boire un verre d'eau\", \"es-ES\": \"Hora de levantarte y beber un vaso de agua\", \"it-IT\": \"È ora di alzarti e bere un bicchiere d'acqua\", \"pt-BR\": \"Hora de levantar e beber um copo de água\", \"pt-PT\": \"Hora de te levantares e beberes um copo de água\", \"ca-ES\": \"Hora d'aixecar-te i beure un got d'aigua\", \"gl-ES\": \"Hora de erguerte e beber un vaso de auga\", \"eu-ES\": \"Altxatu eta ur baso bat edateko ordua\"}",
+             "fields": {
+              "TEXT": "Time for a glass of water",
+              "BUTTONS": "done/later"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "emkay_when_said",
+     "x": 30,
+     "y": 600,
+     "inputs": {
+      "SENTENCES": {
+       "block": {
+        "type": "emkay_sentence",
+        "data": "{\"en-US\": \"i drank my water\", \"da-DK\": \"jeg har drukket mit vand\", \"de-DE\": \"ich habe mein wasser getrunken\", \"nl-NL\": \"ik heb mijn water gedronken\", \"fr-FR\": \"j'ai bu mon eau\", \"es-ES\": \"ya me he bebido el agua\", \"it-IT\": \"ho bevuto la mia acqua\", \"pt-BR\": \"eu bebi minha água\", \"pt-PT\": \"já bebi a minha água\", \"ca-ES\": \"ja m'he begut l'aigua\", \"gl-ES\": \"xa bebín a miña auga\", \"eu-ES\": \"ura edan dut\"}",
+        "fields": {
+         "TEXT": "hello"
+        },
+        "next": {
+         "block": {
+          "type": "emkay_sentence",
+          "data": "{\"en-US\": \"i had a glass of water\", \"da-DK\": \"jeg har fået et glas vand\", \"de-DE\": \"ich hatte ein glas wasser\", \"nl-NL\": \"ik heb een glas water gehad\", \"fr-FR\": \"j'ai pris un verre d'eau\", \"es-ES\": \"me he tomado un vaso de agua\", \"it-IT\": \"ho preso un bicchiere d'acqua\", \"pt-BR\": \"eu tomei um copo de água\", \"pt-PT\": \"bebi um copo de água\", \"ca-ES\": \"m'he pres un got d'aigua\", \"gl-ES\": \"tomei un vaso de auga\", \"eu-ES\": \"ur baso bat hartu dut\"}",
+          "fields": {
+           "TEXT": "hello"
+          }
+         }
+        }
+       }
+      },
+      "DO": {
+       "block": {
+        "type": "emkay_attention_clear",
+        "next": {
+         "block": {
+          "type": "emkay_say",
+          "data": "{\"en-US\": \"Well done! I'll remind you again in 45 minutes.\", \"da-DK\": \"Godt gået! Jeg minder dig om det igen om 45 minutter.\", \"de-DE\": \"Gut gemacht! Ich erinnere dich in 45 Minuten wieder.\", \"nl-NL\": \"Goed gedaan! Over 45 minuten herinner ik je weer.\", \"fr-FR\": \"Bravo ! Je te le rappelle dans 45 minutes.\", \"es-ES\": \"¡Bien hecho! Te lo recuerdo otra vez en 45 minutos.\", \"it-IT\": \"Ben fatto! Te lo ricordo di nuovo tra 45 minuti.\", \"pt-BR\": \"Muito bem! Eu te lembro de novo em 45 minutos.\", \"pt-PT\": \"Muito bem! Lembro-te outra vez daqui a 45 minutos.\", \"ca-ES\": \"Molt bé! T'ho recordo d'aquí a 45 minuts.\", \"gl-ES\": \"Moi ben! Volvo lembrarcho dentro de 45 minutos.\", \"eu-ES\": \"Oso ondo! 45 minutu barru gogoraraziko dizut berriro.\"}",
+          "fields": {
+           "TEXT": "Hello!"
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}
