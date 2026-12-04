@@ -3,5 +3,6 @@
   "description": "Every 45 minutes on weekdays, while you're at the device: stand up and drink a glass of water – with a notification when Emkay is behind other windows.",
   "examples": [
     "jeg har drukket mit vand"
-  ]
+  ],
+  "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-skill-water-break-example/main/icon.png"
 }

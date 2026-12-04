@@ -1,4 +1,4 @@
-# Water break
+# <img src='icon.png' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Water break
 
 Every 45 minutes on weekdays, while you're at the device: stand up and drink a glass of water – with a notification when Emkay is behind other windows.
 
@@ -21,3 +21,7 @@ Install: `pip install git+https://github.com/emkay-voice/ovos-skill-water-break-
 One of Emkay Blocks' examples – [open it as blocks](https://blocks.emkay.ai/?example=water_break), or start your own from it in
 Emkay Code (*Emkay: New skill…*). This repository is made from the example by Emkay Blocks' CI
 ([emkay-voice/blocks](https://github.com/emkay-voice/blocks/blob/main/examples/water_break.json)): change it there.
+
+## License
+
+Apache-2.0
