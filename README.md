@@ -1,6 +1,6 @@
 # <img src='icon.svg' card_color='#22a7f0' width='50' height='50' style='vertical-align:bottom'/> Water break
 
-Every 45 minutes on weekdays, while you're at the device: stand up and drink a glass of water – with a notification when Emkay is behind other windows.
+Every 45 minutes on weekdays, while you're at the device: stand up and drink a glass of water – with a notification when Emkay is behind other windows. Each glass goes in the logbook, so Emkay can say how many you've had today – on all your Emkays with My Emkay.
 
 ## Say
 
@@ -19,7 +19,7 @@ the Python – then the blocks no longer match, and that's fine.
 ## Make it yours
 
 - **The icon** – `icon.svg`, in a blue dashed "make it yours" frame, is a
-  stand-in. Put your own drawing there (512 × 512, SVG or PNG; a PNG is then
+  stand-in – choose one under *About the skill* in Emkay Blocks, or put your own drawing there (512 × 512, SVG or PNG; a PNG is then
   `icon.png`, so change the name here and in `skill.json`). The store shows it.
 - **This text** – change `README.md`, or write it in Emkay Blocks under
   *About the skill*. Tell people what the skill does and what to say.

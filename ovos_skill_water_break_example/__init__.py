@@ -52,6 +52,42 @@ def _attention(skill, text, buttons):
                                               "text": text, "actions": actions}))
 
 
+def _logbook_local(skill):
+    """The skill's own logbook on this device: [[time, kind]], the last 1000."""
+    book = skill.settings.get("__logbook")
+    return book if isinstance(book, list) else []
+
+
+def _happened(skill, kind):
+    """Write in the logbook that something happened – on all my Emkays with My Emkay, else here."""
+    import time
+    from ovos_bus_client.message import Message
+    kind = str(kind or "").strip().lower()
+    written = skill.bus.wait_for_response(Message("ovos.sync.event", {"ns": skill.skill_id, "kind": kind, "data": {}}),
+                                          "ovos.sync.event.response", timeout=2)
+    if written:
+        return
+    book = (_logbook_local(skill) + [[time.time(), kind]])[-1000:]
+    skill.settings["__logbook"] = book
+    skill.settings.store()
+
+
+def _times_happened(skill, kind, when):
+    """How many times something happened today, this week (since Monday) or ever."""
+    from datetime import timedelta
+    from ovos_bus_client.message import Message
+    from ovos_utils.time import now_local
+    kind = str(kind or "").strip().lower()
+    midnight = now_local().replace(hour=0, minute=0, second=0, microsecond=0)
+    since = {"today": midnight, "week": midnight - timedelta(days=midnight.weekday())}.get(when)
+    since = since.timestamp() if since else 0
+    found = skill.bus.wait_for_response(Message("ovos.sync.events", {"ns": skill.skill_id, "kind": kind, "since": since}),
+                                        "ovos.sync.events.response", timeout=2)
+    if found:
+        return len([e for e in found.data.get("events") or [] if float(e.get("t") or 0) >= since])
+    return len([1 for t, k in _logbook_local(skill) if k == kind and t >= since])
+
+
 def _attention_clear(skill):
     """Take this skill's notification away again (ovos.attention.clear)."""
     from ovos_bus_client.message import Message
@@ -60,6 +96,8 @@ def _attention_clear(skill):
 
 class WaterBreakSkill(OVOSSkill):
     def initialize(self):
+        # the skill's variables: there between sentences while the skill runs
+        self.glasses = None
         self.schedule_repeating_event(self._every_minutes, now_local() + timedelta(minutes=45), 45 * 60, name="_every_minutes")
         self.add_event("ovos.attention.action", self._when_attention_tapped)   # a tap on the notification (ovos-phal-plugin-browser)
         self.add_event("ovos.attention.action", self._when_attention_tapped_2)   # a tap on the notification (ovos-phal-plugin-browser)
@@ -67,7 +105,10 @@ class WaterBreakSkill(OVOSSkill):
     @intent_handler("i_drank_my_water.intent")
     def handle_i_drank_my_water(self, message):
         _attention_clear(self)
-        self.speak_dialog("say_4")
+        _happened(self, "water")
+        self.glasses = _times_happened(self, "water", "today")
+        self.speak_dialog("say_5", {"glasses": self.glasses})
+        self.speak_dialog("say_6")
 
     def _every_minutes(self, message=None):
         if not _is_weekend(self) and _sensor(self, "presence_user_active") != False:
@@ -77,7 +118,10 @@ class WaterBreakSkill(OVOSSkill):
     def _when_attention_tapped(self, message=None):
         if not message or message.data.get("id") != f"{self.skill_id}.attention" or message.data.get("action") != "first":
             return
-        self.speak_dialog("say_2")
+        _happened(self, "water")
+        self.glasses = _times_happened(self, "water", "today")
+        self.speak_dialog("say_2", {"glasses": self.glasses})
+        self.speak_dialog("say_3")
 
     def _in_minutes(self, message=None):
         _attention(self, self.load_lang(lang=self.lang).render_dialog("attention_2", None), "done/later")
@@ -85,5 +129,5 @@ class WaterBreakSkill(OVOSSkill):
     def _when_attention_tapped_2(self, message=None):
         if not message or message.data.get("id") != f"{self.skill_id}.attention" or message.data.get("action") != "second":
             return
-        self.speak_dialog("say_3")
+        self.speak_dialog("say_4")
         self.schedule_event(self._in_minutes, float(10) * 60, name="_in_minutes")
