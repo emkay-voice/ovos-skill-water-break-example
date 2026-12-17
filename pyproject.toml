@@ -26,4 +26,4 @@ Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-skill-water-break-exa
 packages = ["ovos_skill_water_break_example"]
 
 [tool.setuptools.package-data]
-ovos_skill_water_break_example = ["locale/**/*"]
+ovos_skill_water_break_example = ["locale/**/*", "media/*", "faces/*", "*.json"]
