@@ -88,6 +88,17 @@ def _times_happened(skill, kind, when):
     return len([1 for t, k in _logbook_local(skill) if k == kind and t >= since])
 
 
+def _face_expression(skill, name, seconds):
+    """An expression on Emkay's face for a moment – happy, laughing, a wink … (ovos.face.expression). Inside *Emkay does these expressions* it is one of the steps."""
+    from ovos_bus_client.message import Message
+    step = {"name": name, "seconds": max(0.3, min(30.0, float(seconds or 2)))}
+    building = getattr(skill, "_face_steps_building", None)
+    if building is not None:
+        building.append(step)
+    else:
+        skill.bus.emit(Message("ovos.face.expression", step))
+
+
 def _attention_clear(skill):
     """Take this skill's notification away again (ovos.attention.clear)."""
     from ovos_bus_client.message import Message
@@ -109,6 +120,7 @@ class WaterBreakSkill(OVOSSkill):
         self.glasses = _times_happened(self, "water", "today")
         self.speak_dialog("say_5", {"glasses": self.glasses})
         self.speak_dialog("say_6")
+        _face_expression(self, "proud", 2)
 
     def _every_minutes(self, message=None):
         if not _is_weekend(self) and _sensor(self, "presence_user_active") != False:
@@ -122,6 +134,7 @@ class WaterBreakSkill(OVOSSkill):
         self.glasses = _times_happened(self, "water", "today")
         self.speak_dialog("say_2", {"glasses": self.glasses})
         self.speak_dialog("say_3")
+        _face_expression(self, "proud", 2)
 
     def _in_minutes(self, message=None):
         _attention(self, self.load_lang(lang=self.lang).render_dialog("attention_2", None), "done/later")
