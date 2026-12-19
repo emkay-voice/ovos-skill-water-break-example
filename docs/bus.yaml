@@ -1,0 +1,30 @@
+# The bus messages this skill sends and hears – made by Emkay Blocks from the skill's blocks,
+# read by the Emkay technical manual (emkay.ai/technical-manual).
+# Format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+emits:
+  "ovos.attention":
+    when: "ask the device to get the user's attention (ovos.attention), with buttons like \"done/later\""
+  "ovos.attention.clear":
+    when: "take this skill's notification away again (ovos.attention.clear)"
+  "ovos.face.expression":
+    when: "an expression on Emkay's face for a moment – happy, laughing, a wink … (ovos.face.expression). Inside *Emkay does these expressions* it is one of the steps"
+  "ovos.phal.sensor.get":
+    when: "a reading of the device's own sensors (ovos.phal.sensor.get) – \"\" when there is none"
+    reply: "ovos.phal.sensor.get.response"
+  "ovos.sync.event":
+    when: "write in the logbook that something happened – on all my Emkays with My Emkay, else here"
+    reply: "ovos.sync.event.response"
+  "ovos.sync.events":
+    when: "how many times something happened today, this week (since Monday) or ever"
+    reply: "ovos.sync.events.response"
+
+listens:
+  "ovos.attention.action":
+    does: "the skill's \"when …\" blocks run – a tap on the notification (ovos-phal-plugin-browser)"
+  "ovos.phal.sensor.get.response":
+    does: "the answer to ovos.phal.sensor.get"
+  "ovos.sync.event.response":
+    does: "the answer to ovos.sync.event"
+  "ovos.sync.events.response":
+    does: "the answer to ovos.sync.events"
